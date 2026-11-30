@@ -5,6 +5,16 @@
 
 ---
 
+## 🎥 Video demostrativo
+
+[![Ver el video en YouTube](https://img.youtube.com/vi/NRI_vJr9x7Y/hqdefault.jpg)](https://youtu.be/NRI_vJr9x7Y)
+
+**▶️ [Ver demostración en YouTube](https://youtu.be/NRI_vJr9x7Y)**
+
+En el video se muestran la fecha y la hora del sistema, el rostro y la voz del autor, y la demostración en vivo de que se cumple cada objetivo del laboratorio.
+
+---
+
 ## 📋 Tabla de contenido
 
 1. [Propósito del laboratorio](#1-propósito-del-laboratorio)
@@ -213,7 +223,9 @@ El `tracert` llega en tres saltos: el FGT-A (`10.7.42.1`), el FGT-B por el túne
 
 ![Traceroute con el túnel arriba](imagenes/19_pc_tracert_tunel_arriba.png)
 
-**Con el túnel abajo** (interfaz `VPN_A_B` deshabilitada en el FGT-A), el ping, el `tracert` y la página HTTPS fallan. Al habilitarla otra vez, el acceso regresa.
+**Con el túnel abajo** (interfaz `VPN_A_B` deshabilitada en el FGT-A), el FGT-A responde *Red de destino inaccesible*: la ruta del túnel queda inactiva, la única ruta hacia `10.7.42.64/28` es la blackhole y el tráfico se descarta. El ping, el `tracert` y la página HTTPS fallan, y al habilitar la interfaz otra vez el acceso regresa.
+
+![Falla con el túnel abajo](imagenes/20_pc_falla_tunel_abajo.png)
 
 ---
 
