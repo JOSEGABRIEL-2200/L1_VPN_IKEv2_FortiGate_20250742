@@ -1,0 +1,103 @@
+Building configuration...
+Current configuration : 1724 bytes
+!
+! Last configuration change at 15:37:32 UTC Mon Nov 30 2026
+!
+version 15.7
+service config
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname ISP-20250742
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+redundancy
+!
+interface Ethernet0/0
+ description WAN-FGT-A-SEDE-A
+ ip address 25.7.42.1 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+!
+interface Ethernet0/1
+ description WAN-FGT-B-SEDE-B
+ ip address 25.7.42.5 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+!
+interface Ethernet0/2
+ description SALIDA-INTERNET
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ duplex auto
+!
+interface Ethernet0/3
+ description SIN-USO
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/0
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+ duplex auto
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+ duplex auto
+!
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+ip nat inside source list 1 interface Ethernet0/2 overload
+!
+ipv6 ioam timestamp
+!
+access-list 1 permit 25.7.42.0 0.0.0.7
+!
+control-plane
+!
+banner motd ^CISP-20250742 - Acceso solo personal autorizado^C
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+ntp server pool.ntp.org
+ntp server 34.208.249.133
+!
+end

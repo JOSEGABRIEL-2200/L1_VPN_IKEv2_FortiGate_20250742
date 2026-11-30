@@ -1,0 +1,31 @@
+enable
+configure terminal
+hostname ISP-20250742
+no ip domain-lookup
+interface Ethernet0/0
+ description WAN-FGT-A-SEDE-A
+ ip address 25.7.42.1 255.255.255.252
+ ip nat inside
+ no shutdown
+exit
+interface Ethernet0/1
+ description WAN-FGT-B-SEDE-B
+ ip address 25.7.42.5 255.255.255.252
+ ip nat inside
+ no shutdown
+exit
+interface Ethernet0/2
+ description SALIDA-INTERNET
+ ip address dhcp
+ ip nat outside
+ no shutdown
+exit
+interface Ethernet0/3
+ description SIN-USO
+ shutdown
+exit
+access-list 1 permit 25.7.42.0 0.0.0.7
+ip nat inside source list 1 interface Ethernet0/2 overload
+banner motd ^ISP-20250742 - Acceso solo personal autorizado^
+end
+write memory

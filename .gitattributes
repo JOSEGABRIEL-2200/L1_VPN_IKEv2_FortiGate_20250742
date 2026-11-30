@@ -1,0 +1,6 @@
+* text=auto
+*.png binary
+*.conf text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.py text eol=lf

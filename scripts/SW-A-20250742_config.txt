@@ -1,0 +1,48 @@
+enable
+configure terminal
+hostname SW-A-20250742
+no ip domain-lookup
+vlan 10
+ name USUARIOS
+vlan 99
+ name GESTION
+vlan 999
+ name SIN-USO
+exit
+interface Ethernet0/0
+ description TRUNK-FGT-A-port3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+ switchport trunk native vlan 999
+ switchport nonegotiate
+ no shutdown
+exit
+interface Ethernet0/1
+ description PC-USUARIOS
+ switchport mode access
+ switchport access vlan 10
+ switchport nonegotiate
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ switchport port-security
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface range Ethernet0/2 - 3 , Ethernet1/0 - 3
+ description SIN-USO
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface Vlan99
+ description GESTION-SW-A
+ ip address 10.7.42.98 255.255.255.248
+ no shutdown
+exit
+ip default-gateway 10.7.42.97
+banner motd ^SW-A-20250742 - Acceso solo personal autorizado^
+end
+write memory
